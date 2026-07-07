@@ -1,0 +1,30 @@
+# Environment
+.env
+
+# Logs
+*.log
+stderr.txt
+stdout.txt
+service.err
+service.log
+
+# Node
+node_modules/
+package-lock.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+temp_*
+
+# Scripts
+scripts/
+
+# Marketing / internal
+tweets/
+promo/
+
+# Runtime data (keys, payments, stats) — keep .gitkeep only
+data/*.json
