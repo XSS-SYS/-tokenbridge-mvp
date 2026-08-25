@@ -1,168 +1,65 @@
 # TokenBridge
 
-**OpenAI-compatible API proxy for DeepSeek models. Pay with USDT from anywhere.**
+**AI App Marketplace · Pay with USDT (TRC-20) · No credit card needed**
 
-[![Live Demo](https://img.shields.io/badge/demo-tb-api.top-blue)](https://tb-api.top)
-[![Docs EN](https://img.shields.io/badge/docs-english-green)](https://tb-api.top/docs.en.html)
-[![Docs 中文](https://img.shields.io/badge/docs-中文-red)](https://tb-api.top/docs.html)
-[![License](https://img.shields.io/badge/license-MIT-purple)](LICENSE)
+https://tb-api.top — a curated marketplace of AI apps with smart multi-model routing. Sign up for a 14-day Pro trial, pay per use with USDT, no overseas card or Chinese bank card required.
 
-**No Chinese bank account, no overseas payment method needed. Just swap your base URL and go.**
+## What TokenBridge is
 
----
+TokenBridge is a **curated AI app marketplace**: instead of selling raw API tokens, we sell *usable AI apps* — resume polishing, weekly reports, code review, SQL optimization, social media marketing, e-commerce tools, and more. Every app runs on smart model routing (DeepSeek / Qwen / GPT-4o / Claude) that picks the best cost-performance model for the task.
 
-## Try It Now
+- ✅ **20+ curated AI apps** — Office, Writing, Dev, Marketing, E-commerce, Business & more
+- ✅ **Smart model routing** — intent → model match → cost optimization → billing
+- ✅ **Pay with USDT (TRC-20)** — on-chain verification, no card needed
+- ✅ **14-day Pro trial** — full access on signup, no card required
+- ✅ **Points system** — daily check-in, invite friends, spend rebates, redeem for quota
+- ✅ **Creator ecosystem** — claim community apps and earn from their usage
+
+## Quick start
+
+1. Go to [tb-api.top](https://tb-api.top)
+2. Sign up free — 14-day Pro trial + 200 signup points
+3. Pick an app, enter your inputs, get results
 
 ```bash
-# No signup needed — use the test key
-curl https://tb-api.top/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer tb_test_free" \
-  -d '{
-    "model": "deepseek-chat",
-    "messages": [{"role": "user", "content": "Hello!"}]
-  }'
+# No SDK needed — just use the web apps
+# Or call any app programmatically (docs below)
 ```
 
-> Test key: `tb_test_free` — 1M shared quota, 5 req/min/IP
+## Documentation
 
----
-
-## Why TokenBridge?
-
-| | Direct DeepSeek | TokenBridge |
-|---|---|---|
-| **Integration** | Custom SDK, Chinese docs | Drop-in — swap `base_url`, use any OpenAI SDK |
-| **Latency** | Slow from US/EU | CDN-cached, fast globally |
-| **Payment** | Chinese payment methods only | **USDT (TRC-20)** |
-| **Cost** | ~$0.50/M tokens | **$29/mo for 100M tokens** |
-
-### The Problem
-
-DeepSeek is excellent — but if you're outside China, you can't pay with foreign payment methods, Alipay, or WeChat Pay.
-
-TokenBridge wraps it in an OpenAI-compatible API and lets you pay with what you actually have. One line of code change. Done.
-
----
-
-## Feature Highlights
-
-- ✅ **Drop-in replacement** — OpenAI SDK compatible, change `base_url` only
-- ✅ **Pay with USDT (TRC-20)** — on-chain verification, arrives in ~3 minutes
-- ✅ **No Chinese account needed** — no local bank account, no phone number
-- ✅ **Instant API key delivery** — via email, right after payment
-- ✅ **Test before buying** — free test key, no signup
-
----
-
-## SDK Examples
-
-Change one line. Works with any OpenAI SDK.
-
-### Python
-
-```python
-from openai import OpenAI
-
-client = OpenAI(
-    api_key="your_key_here",
-    base_url="https://tb-api.top/v1"
-)
-
-response = client.chat.completions.create(
-    model="deepseek-chat",
-    messages=[{"role": "user", "content": "Hello!"}]
-)
-print(response.choices[0].message.content)
-```
-
-### Node.js
-
-```javascript
-import OpenAI from 'openai';
-
-const client = new OpenAI({
-  apiKey: 'your_key_here',
-  baseURL: 'https://tb-api.top/v1',
-});
-
-const response = await client.chat.completions.create({
-  model: 'deepseek-chat',
-  messages: [{ role: 'user', content: 'Hello!' }],
-});
-console.log(response.choices[0].message.content);
-```
-
-### Go
-
-```go
-import "github.com/openai/openai-go"
-
-client := openai.NewClient(openai.WithHeader("Authorization", "Bearer your_key_here"))
-// Override base URL via env: OPENAI_BASE_URL=https://tb-api.top/v1
-```
-
----
+- 📖 [Documentation (EN)](https://tb-api.top/docs.en.html)
+- 📖 [文档 (中文)](https://tb-api.top/docs.html)
+- 🔒 [Privacy Policy](https://tb-api.top/privacy.html)
+- 📄 [Terms of Service](https://tb-api.top/terms.html)
 
 ## Pricing
 
-| Plan | Price | Tokens/mo | Model |
-|---|---|---|---|
-| **Pro Flash** | **$29/mo** | 100M | deepseek-chat |
-| **Team Flash** | **$99/mo** | 500M | deepseek-chat |
-| **Pro Pro** | **$199/mo** | 100M | deepseek-reasoner |
+Pay per use with Token credits, or subscribe for monthly quota:
 
-_Overage: $0.40/M (Flash), $0.30/M (Team). Quota resets monthly._
+| Plan | Price | Notes |
+|------|-------|-------|
+| Free | $0 | 500 calls/mo, 14-day Pro trial on signup |
+| Starter | $9/mo | More quota |
+| Pro | $29/mo | Best value |
+| Ultimate | $99/mo | Max quota |
 
-₿ Pay with **USDT (TRC-20)** — on-chain verification, instant activation
+See [tb-api.top/pricing](https://tb-api.top/pricing) for details. Payments via USDT (TRC-20), on-chain verification.
 
----
-
-## How to Get an API Key
-
-1. Go to [tb-api.top](https://tb-api.top)
-2. Select a plan
-3. Enter your email
-4. Pay with USDT (TRC-20)
-5. Receive your API key via email — instantly
-
-| Resource | Link |
-|---|---|
-| 📖 Documentation (EN) | [tb-api.top/docs.en.html](https://tb-api.top/docs.en.html) |
-| 📖 文档 (中文) | [tb-api.top/docs.html](https://tb-api.top/docs.html) |
-| 📊 Usage Dashboard | [tb-api.top/usage.html](https://tb-api.top/usage.html) |
-| 💳 Buy API Key | [tb-api.top/pay.html](https://tb-api.top/pay.html) |
-
----
-
-## Tech Stack
+## Architecture
 
 | Layer | Technology |
-|---|---|
-| **Backend** | Node.js + Fastify |
-| **API Proxy** | HTTP streaming, transparent pass-through to DeepSeek API |
-| **Infrastructure** | Cloudflare Tunnel (no public IP needed) |
-| **Payments** | USDT TRC-20 on-chain verification (TronGrid) |
-| **Notifications** | 163 SMTP email (instant API key delivery) |
+|-------|-----------|
+| Frontend | Next.js (React) |
+| Backend | Node.js (Express) + SQLite |
+| Model Gateway | DeepSeek / Qwen / OpenAI / Anthropic with smart routing |
+| Infrastructure | Cloudflare Tunnel (no public IP needed) |
+| Payments | USDT TRC-20 on-chain verification (TronGrid) |
+| Notifications | 163 SMTP email |
+| Support | AI support bot + human handoff + email channel |
 
----
+## This repository
 
-## Self-Hosting
+This repo contains an **early MVP reference implementation**: a lightweight OpenAI-compatible API proxy (Node.js single file) that was the foundation of the project. The production marketplace (tb-api.top) is built on a newer architecture — see the links above.
 
-Want to run your own instance?
-
-1. Clone this repo
-2. `npm install`
-3. Copy `.env.example` → `.env` and fill in your config
-4. `node index.mjs`
-
-You'll need API keys for:
-- DeepSeek (upstream provider)
-- TronGrid (USDT verification)
-- 163 SMTP (email delivery)
-
----
-
-## License
-
-[MIT](LICENSE) — free to use, modify, and share.
+[MIT](/XSS-SYS/tokenbridge-mvp/blob/main/LICENSE) — free to use, modify, and share.
